@@ -1,6 +1,21 @@
 const express = require("express");
 const cors = require("cors");
+const mysql = require("mysql2");
 
+const db = mysql.createConnection({
+  host: "grocery-db.cfgauqqwyxf6.eu-north-1.rds.amazonaws.com",
+  user: "admin",
+  password: "YOUR_PASSWORD",
+  database: "grocery"
+});
+
+db.connect(err => {
+  if (err) {
+    console.error("DB connection failed:", err);
+  } else {
+    console.log("Connected to RDS");
+  }
+});
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -12,11 +27,13 @@ app.get("/", (req, res) => {
 
 // PRODUCTS
 app.get("/products", (req, res) => {
-  res.json([
-    { id: 1, name: "Rice", price: 50 },
-    { id: 2, name: "Milk", price: 30 },
-    { id: 3, name: "Bread", price: 40 }
-  ]);
+  db.query("SELECT * FROM products", (err, results) => {
+    if (err) {
+      res.status(500).send(err);
+    } else {
+      res.json(results);
+    }
+  });
 });
 
 // CART
