@@ -5,7 +5,7 @@ const mysql = require("mysql2");
 const db = mysql.createConnection({
   host: "grocery-db.cfgauqqwyxf6.eu-north-1.rds.amazonaws.com",
   user: "admin",
-  password: "YOUR_PASSWORD",
+  password: "Admin123*",
   database: "grocery"
 });
 
@@ -28,11 +28,8 @@ app.get("/", (req, res) => {
 // PRODUCTS
 app.get("/products", (req, res) => {
   db.query("SELECT * FROM products", (err, results) => {
-    if (err) {
-      res.status(500).send(err);
-    } else {
-      res.json(results);
-    }
+    if (err) res.send(err);
+    else res.json(results);
   });
 });
 
